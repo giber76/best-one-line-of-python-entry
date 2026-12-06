@@ -23,6 +23,10 @@ LINE = """print(*[f"Alice sends {A}, Bob sends {B} - both compute secret {s} (ma
 if not 1 <= len(LINE) <= 500:
     raise SystemExit(f"entry is {len(LINE)} characters, outside the 1-500 gate")
 
+# The judge only scores a line that runs as written: prove the one-liner
+# parses before writing it, rather than shipping a syntax error.
+compile(LINE, "<entry>", "exec")
+
 dest = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUTPUT_DIR") or "/output"
 
 # In the grader /output is a mount point: create it when it is missing,
